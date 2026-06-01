@@ -1,13 +1,13 @@
 const mongoose = require("mongoose");
 
 const chatboxSchema = new mongoose.Schema({
-    sender: {
+    owner: {
         type: String,
     },
     receiver: {
         type: String
     },
-    message:{
+    password:{
         type:String
     },
     createdAt:{
@@ -16,5 +16,4 @@ const chatboxSchema = new mongoose.Schema({
     }
 })
 
-const Allchat=new mongoose.model('Allchat',chatboxSchema);
-module.exports=Allchat;
+module.exports= mongoose.model('Chat',chatboxSchema);
