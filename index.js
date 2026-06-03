@@ -1,12 +1,14 @@
 const express = require("express");
-const mongoose = require('mongoose');
-const Chat = require("./Models/Chatbox");
+const mongoose = require('mongoose'); 
+const engine = require('ejs-mate');
+
+const Owner = require("./Models/Chatowner");
 const Allchat = require("./Models/message");
 const MONGO_URL='mongodb://127.0.0.1:27017/Chatbox';
 const port=8080;
 const app = express();
 
-
+app.engine('ejs', engine);
 app.use(express.urlencoded({ extended: true }));
 app.set("view engine", "ejs");
 
@@ -21,11 +23,9 @@ async function main() {
 
 
 app.get("/", async (req, res) => {
-
-
     const chat= await Allchat.find({});
     console.log(chat);   
-    res.send(chat);
+    res.render("Message.ejs",{chat});
 
 })
 

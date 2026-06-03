@@ -1,0 +1,33 @@
+
+<% layout('layouts/boilerplate') %>
+<div class="container mt-4">
+    <% chat.forEach(chat => { %>
+
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between">
+                    <span class="fw-bold text-primary">
+                        <%= chat.sender %>
+                    </span>
+
+                    <span class="fw-bold text-success">
+                        <%= chat.receiver %>
+                    </span>
+                </div>
+
+                <hr>
+
+                <p class="mb-2">
+                    <%= chat.message %>
+                </p>
+
+                <div class="text-end text-muted small">
+                    <%= new Date(chat.createdAt).toLocaleString() %>
+                </div>
+
+            </div>
+        </div>
+
+    <% }) %>
+</div>

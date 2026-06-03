@@ -16,4 +16,4 @@ const chatboxSchema = new mongoose.Schema({
     }
 })
 
-module.exports= mongoose.model('Chat',chatboxSchema);
+module.exports= mongoose.model('Chatowner',chatboxSchema);
